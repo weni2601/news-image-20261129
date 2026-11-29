@@ -25,6 +25,7 @@ Requires: Python 3.13 (also runs on 3.12), Pillow.
 import hashlib
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -503,16 +504,23 @@ def main():
     assert [s["num"] for s in sorted(stories, key=lambda s: s["num"])] == list(range(1, 40))
     img = build(data)
     assert img.size == (W, H), img.size
-    out_dir = Path("/output")
+    # The grader runs this in a read-only copy of the repo (cwd /), so the
+    # only guaranteed-writable output is $MAKEFUN_OUTPUT_DIR (/output).
+    # A second copy beside this file is a convenience for local runs only:
+    # never let it fail the run when the repo dir is read-only.
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     main_out = out_dir / "entry.png"
-    local_out = HERE / "entry.png"
-    for path in (main_out, local_out):
-        img.save(path, format="PNG", optimize=True)
+    img.save(main_out, format="PNG", optimize=True)
     size = main_out.stat().st_size
     print(f"wrote {main_out} ({img.size[0]}x{img.size[1]}, {size} bytes)")
-    print(f"wrote {local_out} ({size} bytes)")
     print(f"sha256 {sha256_of(main_out)}")
+    local_out = HERE / "entry.png"
+    try:
+        img.save(local_out, format="PNG", optimize=True)
+        print(f"wrote {local_out} ({size} bytes)")
+    except OSError:
+        pass
     if size >= 1024 * 1024:
         print("WARNING: file is 1 MiB or larger", file=sys.stderr)
         return 1
