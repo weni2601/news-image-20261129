@@ -1,5 +1,9 @@
 # Sum up 29 November 2026's world news in one image
 
+[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/weni2601/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/weni2601/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+
 Entry for the make.fun bounty
 [news-image-20261129](https://make.fun/bounty/news-image-20261129)
 — $100, 50 places paid. Deadline: Tue, 1 Dec 2026, 00:00 UTC
